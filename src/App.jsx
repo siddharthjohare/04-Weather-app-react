@@ -6,6 +6,7 @@ function App() {
   const [city, setCity] = useState(
     localStorage.getItem("savedCity") || "Delhi",
   );
+  const [searchedCity, setSearchedCity] = useState(city); // jo city search hui (input se alag)
   const [weather, setWeather] = useState(null);
   const [error, setError] = useState(null);
   const [loading, setLoading] = useState(false);
@@ -23,8 +24,10 @@ function App() {
       setError("");
       // Fetching data from API
       const res = await fetch(`https://wttr.in/${searchCity}?format=j1`);
+      if (!res.ok) throw new Error("Network response error"); // 404/500 par bhi error dikhao
       const data = await res.json();
       setWeather(data);
+      setSearchedCity(searchCity); // heading tabhi badle jab search success ho
 
       // 2- Save the city in LocalStorage to improve the user experience.
       localStorage.setItem("savedCity", searchCity);
@@ -92,7 +95,7 @@ function App() {
         {weather && !loading && (
           <>
             <div className="weather-info">
-              <h2>{city}</h2>
+              <h2>{searchedCity}</h2>
               <h1>{weather.current_condition[0].temp_C}°C</h1>
               <p>{weather.current_condition[0].weatherDesc[0].value}</p>
               <p>Humidity: {weather.current_condition[0].humidity}%</p>
