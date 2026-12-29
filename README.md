@@ -18,6 +18,13 @@ A responsive weather application built with **React.js** and **Vite**. It is the
 
 ---
 
+## 🔄 How it Works
+1. **Initial Load:** On mount, `useEffect` checks `localStorage` for the last searched city (defaults to Delhi if empty) and fetches its weather.
+2. **API Call:** Searching a city triggers an async `fetch` request to the `wttr.in` JSON API with loading state and `res.ok` error checking.
+3. **Display & Save:** Current weather and the 3-day forecast are rendered from React state, and the searched city is saved back to `localStorage`.
+
+---
+
 ## 📦 Tech Stack
 - **Frontend:** React.js (Functional Components & Hooks: `useState`, `useEffect`)
 - **Build Tool:** Vite
