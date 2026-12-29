@@ -39,7 +39,7 @@ src/
 
 ## 🖥️ Run Locally
 ```bash
-git clone [https://github.com/siddharthjohare/04-Weather-app-react.git](https://github.com/siddharthjohare/04-Weather-app-react.git)
+git clone https://github.com/siddharthjohare/04-Weather-app-react.git
 cd 04-Weather-app-react
 npm install
 npm run dev
